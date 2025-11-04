@@ -1,4 +1,3 @@
-// server.js
 import express from "express";
 import cors from "cors";
 import multer from "multer";
@@ -6,7 +5,18 @@ import { google } from "googleapis";
 import fs from "fs";
 
 const app = express();
-app.use(cors());
+
+// ✅ CORS CONFIG CORRETTA
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "https://patronatoconnect-gestionale.web.app"
+  ],
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type"],
+  credentials: true,
+}));
+app.options("*", cors()); // <-- importante per le richieste preflight
 
 // Configurazione upload temporaneo
 const upload = multer({ dest: "uploads/" });
